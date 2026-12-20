@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CS 2.1 Sprint & Syllabus Logbook (21 Dec – 4 Jan)</title>
+  <style>
+    :root {
+      --bg: #f7f4ee;
+      --paper: #fffdf9;
+      --paper-alt: #f1ece2;
+      --ink: #1e2421;
+      --muted: #5a635e;
+      --border: #d8d0c1;
+      --accent: #1d4d3e;
+      --accent-soft: #e6efe9;
+      --warn: #8c4a27;
+      --warn-soft: #f7ebe4;
+      --rest: #5b5347;
+      --rest-soft: #ebe5da;
+      --mono: "JetBrains Mono", "Fira Code", Consolas, monospace;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.5;
+      padding: 20px 16px 60px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: 28px;
+      margin: 0;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    button {
+      font-family: var(--sans);
+      font-size: 13px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    button:hover {
+      background: var(--paper-alt);
+      border-color: var(--ink);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    button.primary:hover {
+      background: #153a2e;
+    }
+
+    button.danger {
+      color: var(--warn);
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .stat-value {
+      font-family: var(--mono);
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .progress-track {
+      height: 6px;
+      background: var(--paper-alt);
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+    }
+
+    .tab-btn.active {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .day-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .day-card.holiday {
+      background: var(--rest-soft);
+      border-style: dashed;
+    }
+
+    .day-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .day-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .day-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .day-card.holiday .day-tag {
+      background: var(--paper);
+      color: var(--rest);
+    }
+
+    .slot {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 6px;
+      background: var(--bg);
+      border: 1px solid transparent;
+    }
+
+    .slot.optional {
+      background: transparent;
+      border: 1px dashed var(--border);
+    }
+
+    .slot.priority {
+      border-left: 3px solid var(--warn);
+    }
+
+    .slot input[type="checkbox"] {
+      margin-top: 3px;
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .slot-body {
+      flex: 1;
+      font-size: 13px;
+    }
+
+    .slot-time {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      display: block;
+    }
+
+    .slot-title {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .slot.done .slot-title,
+    .slot.done .slot-desc {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .slot-desc {
+      color: var(--muted);
+      font-size: 12.5px;
+      margin-top: 2px;
+    }
+
+    .units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .unit-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .unit-code {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .unit-name {
+      font-weight: 700;
+      font-size: 15px;
+      margin: 2px 0 10px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .topic-item input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+    }
+
+    .topic-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .error-form {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: 160px 1fr 1fr auto;
+      gap: 10px;
+    }
+
+    @media (max-width: 780px) {
+      .error-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    select, input[type="text"], textarea {
+      font-family: var(--sans);
+      font-size: 13px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg);
+      color: var(--ink);
+      width: 100%;
+    }
+
+    .error-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .error-entry {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--warn);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .error-entry.resolved {
+      border-left-color: var(--accent);
+      opacity: 0.78;
+    }
+
+    .save-toast {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--mono);
+      font-size: 12px;
+      padding: 8px 12px;
+      border-radius: 6px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .save-toast.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="eyebrow">JKUAT CS 2.1 • Pre-Resumption Sprint</div>
+        <h1>Syllabus & Build Logbook (21 Dec – 4 Jan)</h1>
+        <p class="subtitle">Core Window: 09:00–16:00 • Guilt-Free Extensions: 05:00–08:00 & 17:00–22:00 • Resumption: 5 Jan</p>
+      </div>
+      <div class="toolbar">
+        <button class="primary" onclick="exportBackup()">Export JSON Backup</button>
+        <button onclick="document.getElementById('importFile').click()">Import Backup</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+        <button class="danger" onclick="resetAll()">Reset</button>
+      </div>
+    </header>
+
+    <section class="stats-bar">
+      <div class="stat-card">
+        <div class="stat-label">Core Blocks Completed</div>
+        <div class="stat-value" id="coreStat">0 / 0</div>
+        <div class="progress-track"><div class="progress-fill" id="coreBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">8-Unit Syllabus Topics</div>
+        <div class="stat-value" id="topicStat">0 / 0</div>
+        <div class="progress-track"><div class="progress-fill" id="topicBar"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Open ODE / Stats Mistakes</div>
+        <div class="stat-value" id="errorStat">0</div>
+        <div class="subtitle" style="margin-top:4px;font-size:12px;">Clear these every Sunday</div>
+      </div>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="week1" onclick="switchTab('week1')">Week 1 (21–27 Dec)</button>
+      <button class="tab-btn" data-tab="week2" onclick="switchTab('week2')">Week 2 (28 Dec–4 Jan)</button>
+      <button class="tab-btn" data-tab="syllabus" onclick="switchTab('syllabus')">8-Unit Syllabus Checklist</button>
+      <button class="tab-btn" data-tab="errors" onclick="switchTab('errors')">ODE I & Stats II Error Log</button>
+    </nav>
+
+    <section id="week1" class="panel active"><div class="days-grid" id="week1Grid"></div></section>
+    <section id="week2" class="panel"><div class="days-grid" id="week2Grid"></div></section>
+    <section id="syllabus" class="panel"><div class="units-grid" id="unitsGrid"></div></section>
+    <section id="errors" class="panel">
+      <div class="error-form">
+        <select id="errUnit">
+          <option value="SMA 2304 (ODE I)">SMA 2304 (ODE I)</option>
+          <option value="STA 2200 (Stats II)">STA 2200 (Stats II)</option>
+          <option value="SMA 2220 (Vector)">SMA 2220 (Vector)</option>
+          <option value="EEE 2260 (Analogue)">EEE 2260 (Analogue)</option>
+          <option value="Other Unit">Other Unit</option>
+        </select>
+        <input type="text" id="errTopic" placeholder="Topic / Question (e.g. Exact ODE integrating factor)" />
+        <input type="text" id="errFix" placeholder="Where you got stuck & the rule to fix it" />
+        <button class="primary" onclick="addError()">Log Mistake</button>
+      </div>
+      <div class="error-list" id="errorList"></div>
+    </section>
+  </div>
+
+  <div class="save-toast" id="saveToast">Saved to localStorage</div>
+
+  <script>
+    const STORAGE_KEY = "jkuat_cs21_sprint_v1";
+
+    const SCHEDULE = {
+      week1: [
+        {
+          day: "Mon 21 Dec",
+          tag: "Core + Lab",
+          slots: [
+            { id: "w1_mon_ext1", time: "05:00–08:00 (Optional)", title: "Formula Warmup & Stretch", desc: "Review 1st-order ODE integration formulas before 9 AM.", optional: true },
+            { id: "w1_mon_1", time: "09:00–10:45 (Core)", title: "SMA 2304: ODE I", desc: "Separable, homogeneous, linear & exact 1st-order equations (10 problems).", priority: true },
+            { id: "w1_mon_2", time: "11:00–13:00 (Core)", title: "STA 2200: Prob & Stats II", desc: "Joint & marginal PDFs, expectation, covariance & MGFs.", priority: true },
+            { id: "w1_mon_3", time: "14:00–15:15 (Core)", title: "BIT 2106: Operating Systems", desc: "Topics 1–3: OS functions, PCBs, CPU scheduling & semaphores." },
+            { id: "w1_mon_ext2", time: "17:00–22:00 (Optional)", title: "ESP32 FreeRTOS Lab", desc: "Test two tasks sharing an LCD/buzzer with xSemaphoreCreateMutex().", optional: true }
+          ]
+        },
+        {
+          day: "Tue 22 Dec",
+          tag: "Core + Java",
+          slots: [
+            { id: "w1_tue_1", time: "09:00–10:45 (Core)", title: "STA 2200: Prob & Stats II", desc: "Sampling distributions (t, Chi-square, F) & Central Limit Theorem.", priority: true },
+            { id: "w1_tue_2", time: "11:00–13:00 (Core)", title: "SMA 2304: ODE I", desc: "Bernoulli equations, orthogonal trajectories & growth/decay models.", priority: true },
+            { id: "w1_tue_3", time: "14:00–15:15 (Core)", title: "BIT 2115: OOP-II", desc: "Java threads, ExecutorService, ReentrantLock & collections." },
+            { id: "w1_tue_ext2", time: "17:00–22:00 (Optional)", title: "Java Concurrency Drill", desc: "Trace producer-consumer past-paper code or build a small CLI tool.", optional: true }
+          ]
+        },
+        {
+          day: "Wed 23 Dec",
+          tag: "Core + Bench",
+          slots: [
+            { id: "w1_wed_1", time: "09:00–10:45 (Core)", title: "SMA 2304: ODE I", desc: "2nd-order homogeneous ODEs with constant coefficients & Wronskian.", priority: true },
+            { id: "w1_wed_2", time: "11:00–13:00 (Core)", title: "EEE 2260: Analogue Electronics", desc: "PN junctions, diode clippers/clampers, Zener regulators & BJT DC bias." },
+            { id: "w1_wed_3", time: "14:00–15:15 (Core)", title: "SMA 2220: Vector Analysis", desc: "Vector algebra, differentiation, gradient, divergence & curl." },
+            { id: "w1_wed_ext2", time: "17:00–22:00 (Optional)", title: "Breadboard + Arduino ADC", desc: "Measure an RC charging curve or diode clipper waveform on Serial Plotter.", optional: true }
+          ]
+        },
+        {
+          day: "Thu 24 Dec",
+          tag: "Core + Code",
+          slots: [
+            { id: "w1_thu_1", time: "09:00–10:45 (Core)", title: "STA 2200: Prob & Stats II", desc: "Point estimation: unbiasedness, efficiency, Method of Moments & MLE.", priority: true },
+            { id: "w1_thu_2", time: "11:00–13:00 (Core)", title: "ICS 2204: Programming Languages", desc: "BNF grammars, parse trees, lexical/dynamic scoping & type checking." },
+            { id: "w1_thu_3", time: "14:00–15:15 (Core)", title: "ICS 2203: Web App Dev I", desc: "Semantic HTML5, CSS layout, DOM events & client-side validation." },
+            { id: "w1_thu_ext2", time: "17:00–22:00 (Optional)", title: "Christmas Eve Wind-Down", desc: "Light recap only; pack up early for Christmas Day.", optional: true }
+          ]
+        },
+        {
+          day: "Fri 25 Dec",
+          tag: "Christmas Off",
+          holiday: true,
+          slots: [
+            { id: "w1_fri_rest", time: "All Day", title: "Christmas Day — Full Off-Duty", desc: "Zero mandatory study. Enjoy Christmas with family and friends.", optional: true }
+          ]
+        },
+        {
+          day: "Sat 26 Dec",
+          tag: "Light Anchor (12:30 End)",
+          slots: [
+            { id: "w1_sat_1", time: "09:30–11:00 (Light)", title: "SMA 2304 + STA 2200 Mix", desc: "6 closed-book problems covering Week 1 ODE & Stats topics.", priority: true },
+            { id: "w1_sat_2", time: "11:15–12:30 (Light)", title: "Python Sensor Stats Script", desc: "Log 200 ESP32 sensor readings; compute mean, variance & CI." },
+            { id: "w1_sat_out", time: "12:30 Onwards", title: "Touch Grass & Hang Out", desc: "Afternoon and evening free—get outside and socialize.", optional: true }
+          ]
+        },
+        {
+          day: "Sun 27 Dec",
+          tag: "Church + Touch Grass",
+          slots: [
+            { id: "w1_sun_am", time: "Morning", title: "Church / Sleep In / Outdoors", desc: "Completely open morning—no books.", optional: true },
+            { id: "w1_sun_1", time: "14:00–15:30 (Light)", title: "Weekly Error-Log Reset", desc: "Redo every missed ODE I & Stats II question from Week 1.", priority: true },
+            { id: "w1_sun_pm", time: "15:30 Onwards", title: "Evening Reset & Friends", desc: "Prep Monday desk at night and relax.", optional: true }
+          ]
+        }
+      ],
+      week2: [
+        {
+          day: "Mon 28 Dec",
+          tag: "Core + OS",
+          slots: [
+            { id: "w2_mon_1", time: "09:00–10:45 (Core)", title: "SMA 2304: ODE I", desc: "Non-homogeneous 2nd-order ODEs: undetermined coefficients & variation of parameters.", priority: true },
+            { id: "w2_mon_2", time: "11:00–13:00 (Core)", title: "STA 2200: Prob & Stats II", desc: "Confidence intervals for means, variances & proportions.", priority: true },
+            { id: "w2_mon_3", time: "14:00–15:15 (Core)", title: "BIT 2106: Operating Systems", desc: "Topics 4–7: Paging, virtual memory, disk scheduling, file systems & deadlocks." },
+            { id: "w2_mon_ext2", time: "17:00–22:00 (Optional)", title: "OS Algorithm Trace", desc: "Hand-trace FIFO/LRU page replacement & Banker's deadlock avoidance.", optional: true }
+          ]
+        },
+        {
+          day: "Tue 29 Dec",
+          tag: "Core + Laplace",
+          slots: [
+            { id: "w2_tue_1", time: "09:00–10:45 (Core)", title: "STA 2200: Prob & Stats II", desc: "Hypothesis testing: Type I/II errors, z, t, Chi-square & F tests.", priority: true },
+            { id: "w2_tue_2", time: "11:00–13:00 (Core)", title: "SMA 2304: ODE I", desc: "Laplace transforms, inverse Laplace & solving IVPs.", priority: true },
+            { id: "w2_tue_3", time: "14:00–15:15 (Core)", title: "BIT 2115: OOP-II", desc: "Exception hierarchies, file I/O streams, JDBC & GUI event handling." },
+            { id: "w2_tue_ext2", time: "17:00–22:00 (Optional)", title: "Past-Paper Java Drill", desc: "Complete one full BIT 2115 coding section without IDE autocomplete.", optional: true }
+          ]
+        },
+        {
+          day: "Wed 30 Dec",
+          tag: "Core + Circuits",
+          slots: [
+            { id: "w2_wed_1", time: "09:00–10:45 (Core)", title: "SMA 2304: ODE I", desc: "Series solutions (power series / Frobenius) & systems of linear ODEs.", priority: true },
+            { id: "w2_wed_2", time: "11:00–13:00 (Core)", title: "EEE 2260: Analogue Electronics", desc: "Small-signal BJT hybrid-pi models, FET amplifiers & op-amp configurations." },
+            { id: "w2_wed_3", time: "14:00–15:15 (Core)", title: "SMA 2220: Vector Analysis", desc: "Line, surface & volume integrals; Green's, Stokes' & Gauss' theorems." },
+            { id: "w2_wed_ext2", time: "17:00–22:00 (Optional)", title: "Op-Amp Gain Bench Check", desc: "Verify inverting & non-inverting op-amp gain equations on breadboard.", optional: true }
+          ]
+        },
+        {
+          day: "Thu 31 Dec",
+          tag: "Core + Full Stack",
+          slots: [
+            { id: "w2_thu_1", time: "09:00–10:45 (Core)", title: "STA 2200: Prob & Stats II", desc: "Simple linear regression, correlation & ANOVA basics.", priority: true },
+            { id: "w2_thu_2", time: "11:00–13:00 (Core)", title: "ICS 2204: Programming Languages", desc: "Subprograms, parameter passing, functional (Erlang/lambda) & logic paradigms." },
+            { id: "w2_thu_3", time: "14:00–15:15 (Core)", title: "ICS 2203: Web App Dev I", desc: "PHP/Node server handling, sessions/cookies & SQL CRUD security." },
+            { id: "w2_thu_ext2", time: "17:00–22:00 (Optional)", title: "New Year's Eve Off", desc: "Close books by 16:00 and enjoy New Year's Eve.", optional: true }
+          ]
+        },
+        {
+          day: "Fri 1 Jan",
+          tag: "New Year Off",
+          holiday: true,
+          slots: [
+            { id: "w2_fri_rest", time: "All Day", title: "New Year's Day — Full Off-Duty", desc: "Rest, recharge, and celebrate the new year.", optional: true }
+          ]
+        },
+        {
+          day: "Sat 2 Jan",
+          tag: "Mock Exam (12:30 End)",
+          slots: [
+            { id: "w2_sat_1", time: "09:30–11:00 (Light)", title: "SMA 2304 Timed Past Paper", desc: "90-minute closed-book mock test on full ODE I syllabus.", priority: true },
+            { id: "w2_sat_2", time: "11:15–12:30 (Light)", title: "STA 2200 Timed Past Paper", desc: "75-minute closed-book mock test on Stats II estimation & tests.", priority: true },
+            { id: "w2_sat_out", time: "12:30 Onwards", title: "Touch Grass & Hang Out", desc: "Last Saturday before resumption—get out and relax.", optional: true }
+          ]
+        },
+        {
+          day: "Sun 3 – Mon 4 Jan",
+          tag: "Final Audit & Prep",
+          slots: [
+            { id: "w2_sun_1", time: "Sun 14:00–15:30", title: "8-Unit Syllabus Audit", desc: "Verify every unit in the Syllabus tab is checked off; patch remaining gaps.", priority: true },
+            { id: "w2_mon4_1", time: "Mon 4 Jan (10:00–12:00)", title: "Formula Sheets & Resumption Prep", desc: "Compile 1-page formula sheets for ODE I, Stats II, Vector & Analogue; pack for 5 Jan." }
+          ]
+        }
+      ]
+    };
+
+    const UNITS = [
+      {
+        code: "SMA 2304",
+        name: "Ordinary Differential Equations I",
+        topics: [
+          "1st-order separable, homogeneous & exact equations",
+          "Integrating factors & Bernoulli equations",
+          "2nd-order linear homogeneous ODEs (constant coefficients)",
+          "Undetermined coefficients & variation of parameters",
+          "Laplace & inverse Laplace transforms for IVPs",
+          "Power series solutions & systems of linear ODEs"
+        ]
+      },
+      {
+        code: "STA 2200",
+        name: "Probability and Statistics II",
+        topics: [
+          "Joint, marginal & conditional distributions",
+          "Expectation, covariance, correlation & MGFs",
+          "Sampling distributions (Normal, t, Chi-square, F)",
+          "Point estimation: unbiasedness, MoM & MLE",
+          "Confidence intervals (mean, variance, proportion)",
+          "Hypothesis testing, goodness-of-fit & linear regression"
+        ]
+      },
+      {
+        code: "SMA 2220",
+        name: "Vector Analysis",
+        topics: [
+          "Vector differentiation, tangent & normal vectors",
+          "Gradient, directional derivatives, divergence & curl",
+          "Line integrals & conservative vector fields",
+          "Green's theorem in the plane",
+          "Surface & volume integrals",
+          "Stokes' theorem & Gauss' divergence theorem"
+        ]
+      },
+      {
+        code: "EEE 2260",
+        name: "Analogue Electronics",
+        topics: [
+          "Semiconductor physics, PN diodes & rectifiers",
+          "Clippers, clampers & Zener voltage regulators",
+          "BJT characteristics, Q-point & DC biasing circuits",
+          "Small-signal BJT AC equivalent models & amplifiers",
+          "JFET/MOSFET biasing & amplifier configurations",
+          "Operational amplifiers (inverting, non-inverting, summing)"
+        ]
+      },
+      {
+        code: "BIT 2106",
+        name: "Operating Systems",
+        topics: [
+          "OS architecture, system calls & categories",
+          "Process states, PCBs & CPU scheduling algorithms",
+          "Synchronization, critical sections, semaphores & mutexes",
+          "Memory partitioning, paging, segmentation & virtual memory",
+          "I/O buffering & disk scheduling algorithms",
+          "File systems & deadlock prevention/avoidance/detection"
+        ]
+      },
+      {
+        code: "BIT 2115",
+        name: "Object Oriented Programming-II",
+        topics: [
+          "Advanced inheritance, interfaces & polymorphism",
+          "Exception handling & custom exceptions",
+          "Java Collections Framework & generics",
+          "Multithreading, synchronization & ExecutorService",
+          "File I/O streams & object serialization",
+          "GUI programming & JDBC database connectivity"
+        ]
+      },
+      {
+        code: "ICS 2204",
+        name: "Programming Languages",
+        topics: [
+          "Language design criteria, compilation vs. interpretation",
+          "Syntax, BNF/EBNF grammars & parse trees",
+          "Names, binding, lifetimes & static vs. dynamic scoping",
+          "Data types, type checking & strong vs. weak typing",
+          "Subprograms, parameter passing & activation records",
+          "Functional (lambda calculus/Erlang) & logic paradigms"
+        ]
+      },
+      {
+        code: "ICS 2203",
+        name: "Web Application Development I",
+        topics: [
+          "HTTP protocol, client-server model & semantic HTML5",
+          "CSS box model, Flexbox, Grid & responsive design",
+          "JavaScript DOM manipulation, events & form validation",
+          "Server-side scripting (PHP/Node) & form processing",
+          "State management: cookies & user sessions",
+          "Database CRUD integration & basic XSS/SQLi prevention"
+        ]
+      }
+    ];
+
+    let state = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { checks: {}, errors: [] };
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStats();
+      const toast = document.getElementById("saveToast");
+      toast.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toast.classList.remove("show"), 1200);
+    }
+
+    function toggleCheck(id) {
+      state.checks[id] = !state.checks[id];
+      saveState();
+      renderAll();
+    }
+
+    function renderWeek(weekKey, containerId) {
+      const grid = document.getElementById(containerId);
+      grid.innerHTML = SCHEDULE[weekKey].map(day => `
+        <article class="day-card ${day.holiday ? "holiday" : ""}">
+          <div class="day-header">
+            <h2 class="day-title">${day.day}</h2>
+            <span class="day-tag">${day.tag}</span>
+          </div>
+          ${day.slots.map(s => {
+            const checked = !!state.checks[s.id];
+            return `
+              <label class="slot ${s.optional ? "optional" : ""} ${s.priority ? "priority" : ""} ${checked ? "done" : ""}">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${s.id}')" />
+                <div class="slot-body">
+                  <span class="slot-time">${s.time}</span>
+                  <div class="slot-title">${s.title}</div>
+                  <div class="slot-desc">${s.desc}</div>
+                </div>
+              </label>
+            `;
+          }).join("")}
+        </article>
+      `).join("");
+    }
+
+    function renderUnits() {
+      const grid = document.getElementById("unitsGrid");
+      grid.innerHTML = UNITS.map((u, uIdx) => `
+        <article class="unit-card">
+          <div class="unit-code">${u.code}</div>
+          <div class="unit-name">${u.name}</div>
+          ${u.topics.map((t, tIdx) => {
+            const id = `topic_${uIdx}_${tIdx}`;
+            const checked = !!state.checks[id];
+            return `
+              <label class="topic-item ${checked ? "done" : ""}">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="toggleCheck('${id}')" />
+                <span>${t}</span>
+              </label>
+            `;
+          }).join("")}
+        </article>
+      `).join("");
+    }
+
+    function addError() {
+      const unit = document.getElementById("errUnit").value;
+      const topic = document.getElementById("errTopic").value.trim();
+      const fix = document.getElementById("errFix").value.trim();
+      if (!topic) return;
+      state.errors.unshift({
+        id: Date.now(),
+        unit,
+        topic,
+        fix: fix || "Review formula sheet and redo cold.",
+        resolved: false
+      });
+      document.getElementById("errTopic").value = "";
+      document.getElementById("errFix").value = "";
+      saveState();
+      renderErrors();
+    }
+
+    function toggleError(id) {
+      const item = state.errors.find(e => e.id === id);
+      if (item) item.resolved = !item.resolved;
+      saveState();
+      renderErrors();
+    }
+
+    function deleteError(id) {
+      state.errors = state.errors.filter(e => e.id !== id);
+      saveState();
+      renderErrors();
+    }
+
+    function renderErrors() {
+      const list = document.getElementById("errorList");
+      if (!state.errors.length) {
+        list.innerHTML = `<div class="stat-card" style="color:var(--muted);font-size:13px;">No mistakes logged yet. Whenever you get stuck on an ODE I or Stats II problem, log the exact step here so you can retest it on Sunday.</div>`;
+        return;
+      }
+      list.innerHTML = state.errors.map(e => `
+        <div class="error-entry ${e.resolved ? "resolved" : ""}">
+          <div>
+            <div class="unit-code">${e.unit} ${e.resolved ? "• MASTERED" : "• NEEDS RETEST"}</div>
+            <div style="font-weight:700;margin:2px 0;">${escapeHtml(e.topic)}</div>
+            <div style="font-size:13px;color:var(--muted);">${escapeHtml(e.fix)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button onclick="toggleError(${e.id})">${e.resolved ? "Reopen" : "Mark Fixed"}</button>
+            <button class="danger" onclick="deleteError(${e.id})">Delete</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function updateStats() {
+      const allSlots = [...SCHEDULE.week1, ...SCHEDULE.week2].flatMap(d => d.slots).filter(s => !s.optional);
+      const doneSlots = allSlots.filter(s => state.checks[s.id]).length;
+      document.getElementById("coreStat").textContent = `${doneSlots} / ${allSlots.length}`;
+      document.getElementById("coreBar").style.width = `${allSlots.length ? Math.round((doneSlots / allSlots.length) * 100) : 0}%`;
+
+      let totalTopics = 0;
+      let doneTopics = 0;
+      UNITS.forEach((u, uIdx) => {
+        u.topics.forEach((_, tIdx) => {
+          totalTopics++;
+          if (state.checks[`topic_${uIdx}_${tIdx}`]) doneTopics++;
+        });
+      });
+      document.getElementById("topicStat").textContent = `${doneTopics} / ${totalTopics}`;
+      document.getElementById("topicBar").style.width = `${totalTopics ? Math.round((doneTopics / totalTopics) * 100) : 0}%`;
+
+      const openErrors = state.errors.filter(e => !e.resolved).length;
+      document.getElementById("errorStat").textContent = openErrors;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === tabId));
+      document.querySelectorAll(".panel").forEach(p => p.classList.toggle("active", p.id === tabId));
+    }
+
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `cs21_sprint_backup_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importBackup(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed && typeof parsed === "object") {
+            state = { checks: parsed.checks || {}, errors: parsed.errors || [] };
+            saveState();
+            renderAll();
+          }
+        } catch (err) {
+          alert("Invalid backup JSON file.");
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetAll() {
+      if (!confirm("Reset all checkboxes and error log entries?")) return;
+      state = { checks: {}, errors: [] };
+      saveState();
+      renderAll();
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    function renderAll() {
+      renderWeek("week1", "week1Grid");
+      renderWeek("week2", "week2Grid");
+      renderUnits();
+      renderErrors();
+      updateStats();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
